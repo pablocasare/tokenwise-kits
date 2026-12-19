@@ -1,0 +1,21 @@
+{
+  "name": "TokenWise Undertow (dark)",
+  "device": { "width": 520, "height": 169 },
+  "colors": {
+    "background": "#0B0B0F",
+    "panel": "#16161D",
+    "line": "#25252F",
+    "text": "#EDEDF2",
+    "muted": "#9C9CAB",
+    "accent": "#C8F560",
+    "accentText": "#0B0B0F"
+  },
+  "fonts": {
+    "wordmark": { "name": "Ableton Sans Bold", "size": 11 },
+    "label": { "name": "Ableton Sans Bold", "size": 8.5 },
+    "control": { "name": "Ableton Sans Medium", "size": 9.5 },
+    "build": { "name": "Ableton Sans Bold", "size": 13 },
+    "status": { "name": "Ableton Sans Medium", "size": 9 }
+  },
+  "notes": "Flat colours only: no gradients, no glow. Fonts fall back to Max's default if Ableton Sans is unavailable."
+}
