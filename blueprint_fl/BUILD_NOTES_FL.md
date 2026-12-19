@@ -44,7 +44,19 @@ Run tests: `node --test test/test_blueprint_fl.js`
 - [x] Bar map lists every section with its correct bar, BPM, key, scale, total bars and per-track clip labels.
 - [x] UI in headless Chromium from `file://`: loads with no errors; genre change selects the first style and loads its defaults; BUILD renders the preview; EXPORT downloads both files, and the UI's `.mid` is byte-identical to the CLI's; Clip Mapping off works; BPM out of range shows an error.
 
-## Check in FL Studio (not verified)
+## Checked in FL Studio (user test, Dom Dolla style, Mac, Dec 19 2026)
+
+- [x] Import with Start new project + one channel per track works; tempo 126 correct.
+- [x] **MIDI markers DO become Playlist time markers**, named and at the right bars (1, 33, 49, 65, 73, 89, 105, 121, 129, 161).
+- [x] 10 channels, template order; no channel for the note-less conductor track.
+- [x] Clips placed at the right bars; empty template sections leave gaps; leading empty bars kept.
+- [ ] Not as hoped: each MIDI track becomes **one long pattern clip**, not one clip per section. The 4-tick gaps aren't visible at normal zoom, so consecutive sections look continuous inside a track.
+- [ ] Clip labels (Text events) are not shown anywhere. Harmless; the bar map carries them.
+- [ ] FL prefixes channel/pattern names with the file name: `Blueprint_FL_Tech_House_Dom_Dolla_style - BP | Kick`.
+- [ ] Placeholder notes (all pitch 60) render as a thin line at the bottom of each clip.
+- Key signature: no visible effect (as expected).
+
+## Original open questions (before the test)
 
 - [ ] Import works with **Start new project** + **Create one channel per track**; tempo matches.
 - [ ] Channel Rack shows `BP | Sections`, `BP | Kick`, ... (does FL also make a channel for the note-less conductor track `Blueprint | Sections`?).
