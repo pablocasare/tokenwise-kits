@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TokenWise Blueprint for FL Studio</title>
+<style>
+  :root {
+    --bg: #0B0B0F; --panel: #16161D; --line: #25252F; --text: #EDEDF2; --muted: #9C9CAB; --accent: #C8F560;
+    /* Muted fixed palette. Sections: drops warmest. Tracks: drums warm, bass purple, melodic blue, vocals teal, FX grey. */
+    --sec-intro: #4E5D78; --sec-groove: #56704F; --sec-break: #625380; --sec-build: #A07C3E; --sec-drop: #B0533F; --sec-outro: #4E5D78;
+    --t-kick: #A65D45; --t-clap: #A3744A; --t-hats: #958353; --t-perc: #8C6448;
+    --t-sub: #5E4682; --t-bass: #765A99;
+    --t-stabs: #4A689A;
+    --t-vox: #3B7F7A;
+    --t-fx: #64646F;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--bg); color: var(--text); font: 13px/1.4 -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  .wrap { max-width: 1200px; margin: 0 auto; padding: 20px 24px 32px; }
+  header { display: flex; align-items: baseline; justify-content: space-between; border-bottom: 1px solid var(--line); padding-bottom: 12px; margin-bottom: 16px; }
+  .wordmark { font-weight: 700; letter-spacing: 0.35em; font-size: 15px; }
+  .wordmark span { color: var(--muted); letter-spacing: 0.08em; font-weight: 500; font-size: 12px; margin-left: 10px; }
+  #readout { color: var(--muted); font-variant-numeric: tabular-nums; }
+  .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 4px; padding: 14px 16px; }
+  .controls { display: flex; flex-wrap: wrap; gap: 14px 16px; align-items: flex-end; }
+  .field { display: flex; flex-direction: column; gap: 5px; }
+  label.cap { font-size: 10px; font-weight: 700; letter-spacing: 0.08em; color: var(--muted); }
+  select, input[type=number] {
+    background: var(--bg); color: var(--text); border: 1px solid var(--line); border-radius: 3px;
+    height: 28px; padding: 0 8px; font: inherit; outline: none;
+  }
+  select:focus, input:focus { border-color: var(--muted); }
+  #genre { width: 190px; } #style { width: 190px; } #bpm { width: 70px; } #key { width: 64px; } #scale { width: 84px; }
+  .toggle { display: flex; align-items: center; gap: 8px; height: 28px; cursor: pointer; user-select: none; }
+  .toggle input { appearance: none; width: 16px; height: 16px; margin: 0; border: 1px solid var(--line); background: var(--bg); border-radius: 2px; cursor: pointer; }
+  .toggle input:checked { background: var(--accent); border-color: var(--accent); }
+  .toggle span { font-size: 10px; font-weight: 700; letter-spacing: 0.08em; color: var(--muted); }
+  .buttons { margin-left: auto; display: flex; gap: 10px; }
+  button { font: inherit; font-weight: 700; letter-spacing: 0.1em; height: 34px; padding: 0 18px; border-radius: 3px; cursor: pointer; border: 1px solid var(--line); }
+  #build { background: var(--accent); color: var(--bg); border-color: var(--accent); min-width: 110px; }
+  #export { background: var(--line); color: var(--text); }
+  button:disabled { opacity: 0.4; cursor: default; }
+  button:focus-visible, select:focus-visible, .toggle input:focus-visible { outline: 1px solid var(--accent); outline-offset: 1px; }
+  #status { color: var(--muted); margin: 10px 2px 14px; min-height: 18px; font-size: 12px; }
+  #status.err { color: #E07A6A; }
+
+  /* Preview */
+  .preview { padding: 0; overflow: hidden; }
+  .pv-head { display: flex; justify-content: space-between; padding: 10px 14px; border-bottom: 1px solid var(--line); color: var(--muted); font-size: 12px; }
+  .pv-head b { color: var(--text); font-weight: 600; }
+  .grid { display: grid; grid-template-columns: 130px 1fr; }
+  .name { padding: 0 10px; font-size: 11px; color: var(--muted); display: flex; align-items: center; border-bottom: 1px solid var(--line); border-right: 1px solid var(--line); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; height: 26px; }
+  .lane { position: relative; height: 26px; border-bottom: 1px solid var(--line); }
+  .lane.ruler, .name.ruler { height: 20px; }
+  .tick { position: absolute; top: 0; bottom: 0; border-left: 1px solid var(--line); font-size: 10px; color: var(--muted); padding-left: 3px; line-height: 20px; }
+  .gridline { position: absolute; top: 0; bottom: 0; border-left: 1px solid rgba(37,37,47,0.7); pointer-events: none; }
+  .marker { position: absolute; top: 3px; bottom: 3px; border-left: 2px solid var(--accent); padding-left: 4px; font-size: 11px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 18px; }
+  .block { position: absolute; top: 3px; bottom: 3px; border-radius: 2px; padding: 0 5px; font-size: 10.5px; line-height: 20px; color: #F4F4F7; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; border-right: 1px solid var(--bg); }
+  .empty { padding: 34px; text-align: center; color: var(--muted); }
+
+  .howto { margin-top: 16px; }
+  .howto h2 { margin: 0 0 8px; font-size: 11px; letter-spacing: 0.08em; color: var(--muted); }
+  .howto ol { margin: 0; padding-left: 20px; color: var(--text); }
+  .howto li { margin: 4px 0; }
+  .howto .note { color: var(--muted); font-size: 12px; margin-top: 8px; }
+  kbd { background: var(--bg); border: 1px solid var(--line); border-radius: 2px; padding: 0 4px; font: inherit; font-size: 12px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="wordmark">BLUEPRINT<span>for FL Studio</span></div>
+    <div id="readout">&nbsp;</div>
+  </header>
+
+  <div class="panel controls">
+    <div class="field"><label class="cap" for="genre">GENRE</label><select id="genre"></select></div>
+    <div class="field"><label class="cap" for="style">STYLE</label><select id="style"></select></div>
+    <div class="field"><label class="cap" for="bpm">BPM</label><input id="bpm" type="number" min="60" max="200" step="1"></div>
+    <div class="field"><label class="cap" for="key">KEY</label><select id="key"></select></div>
+    <div class="field"><label class="cap" for="scale">SCALE</label><select id="scale"><option>Minor</option><option>Major</option></select></div>
+    <label class="toggle"><input id="mapping" type="checkbox" checked><span>CLIP MAPPING</span></label>
+    <div class="buttons">
+      <button id="build" type="button">BUILD</button>
+      <button id="export" type="button">EXPORT FOR FL STUDIO</button>
+    </div>
+  </div>
+
+  <div id="status" role="status">Ready</div>
+
+  <div class="panel preview" id="preview"><div class="empty">Pick a genre and style, then press BUILD.</div></div>
+
+  <div class="panel howto">
+    <h2>HOW TO OPEN IN FL STUDIO</h2>
+    <ol>
+      <li><b>Export:</b> press BUILD, then EXPORT FOR FL STUDIO. Save the <code>.mid</code> and the <code>_arrangement.txt</code>.</li>
+      <li><b>Import:</b> in FL Studio choose <b>File &gt; Import &gt; MIDI file…</b> (or drag the <code>.mid</code> onto the empty FL Studio desktop background, not onto the Playlist). Tick <b>Start new project</b> and <b>Create one channel per track</b>, leave <b>Realign events</b> unticked, then Accept.</li>
+      <li><b>Check:</b> tempo matches, the Channel Rack shows <code>BP | Sections</code>, <code>BP | Kick</code>, … and the Playlist shows the sections. If no named markers appear, add them from the bar map in <code>_arrangement.txt</code> (Playlist: <kbd>Alt</kbd>+<kbd>T</kbd> at the playhead).</li>
+    </ol>
+    <div class="note">The notes in the .mid are placeholders that only mark where each clip starts and how long it is. They are not music; replace them with your own sounds.</div>
+  </div>
+</div>
+<script src="templates/blueprint_templates.js"></script>
+<script src="lib/blueprint_fl.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

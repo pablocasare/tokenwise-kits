@@ -1,0 +1,124 @@
+TokenWise Blueprint for FL Studio - bar map
+Genre: UKG
+Style: 2-step vocal
+BPM: 132
+Key: D# Major
+Time signature: 4/4
+Total bars: 128
+Clip Mapping: on
+
+SECTIONS (add these as Playlist time markers if they did not import)
+Bar 1: Intro (8 bars)
+Bar 9: Groove (16 bars)
+Bar 25: Break 1 (16 bars)
+Bar 41: Build 1 (8 bars)
+Bar 49: Drop 1A (16 bars)
+Bar 65: Drop 1B (16 bars)
+Bar 81: Break 2 (16 bars)
+Bar 97: Build 2 (8 bars)
+Bar 105: Drop 2 (16 bars)
+Bar 121: Outro (8 bars)
+
+CLIPS PER SECTION
+Bar 1: Intro (8 bars)
+  BP | Kick: Kick | 2-Step
+  BP | Sub Bass: -
+  BP | Bass: -
+  BP | Clap: Clap
+  BP | Hats: Hats | Shuffle
+  BP | Perc: -
+  BP | Stabs: -
+  BP | Vox Chop: Vox Chop | Tease
+  BP | FX / Riser: FX | Vinyl
+Bar 9: Groove (16 bars)
+  BP | Kick: Kick | 2-Step
+  BP | Sub Bass: Sub Bass
+  BP | Bass: Bass
+  BP | Clap: Clap
+  BP | Hats: Hats | Shuffle
+  BP | Perc: Perc | Rim
+  BP | Stabs: Stabs | Organ
+  BP | Vox Chop: Vox Chop
+  BP | FX / Riser: FX | Sweep
+Bar 25: Break 1 (16 bars)
+  BP | Kick: -
+  BP | Sub Bass: -
+  BP | Bass: Bass | Filtered
+  BP | Clap: -
+  BP | Hats: Hats | Sparse
+  BP | Perc: Perc | Fill
+  BP | Stabs: Stabs | Chords
+  BP | Vox Chop: Vox Chop | Hook
+  BP | FX / Riser: FX | Atmos
+Bar 41: Build 1 (8 bars)
+  BP | Kick: Kick | Build
+  BP | Sub Bass: -
+  BP | Bass: Bass | Build
+  BP | Clap: Clap | Roll
+  BP | Hats: Hats | Build
+  BP | Perc: Perc | Fill
+  BP | Stabs: Stabs | Build
+  BP | Vox Chop: Vox Chop | Build
+  BP | FX / Riser: Riser
+Bar 49: Drop 1A (16 bars)
+  BP | Kick: Kick | 2-Step
+  BP | Sub Bass: Sub Bass
+  BP | Bass: Bassline
+  BP | Clap: Clap
+  BP | Hats: Hats | Shuffle
+  BP | Perc: Perc | Rim
+  BP | Stabs: Stabs | Organ
+  BP | Vox Chop: Vox Chop | Hook
+  BP | FX / Riser: FX | Impact
+Bar 65: Drop 1B (16 bars)
+  BP | Kick: Kick | 2-Step
+  BP | Sub Bass: Sub Bass
+  BP | Bass: Bassline | Var
+  BP | Clap: Clap
+  BP | Hats: Hats | Open
+  BP | Perc: Perc
+  BP | Stabs: Stabs | Organ
+  BP | Vox Chop: Vox Chop
+  BP | FX / Riser: -
+Bar 81: Break 2 (16 bars)
+  BP | Kick: -
+  BP | Sub Bass: -
+  BP | Bass: -
+  BP | Clap: -
+  BP | Hats: Hats | Sparse
+  BP | Perc: -
+  BP | Stabs: Stabs | Chords
+  BP | Vox Chop: Vox Chop | Hook
+  BP | FX / Riser: FX | Atmos
+Bar 97: Build 2 (8 bars)
+  BP | Kick: Kick | Build
+  BP | Sub Bass: -
+  BP | Bass: Bass | Build
+  BP | Clap: Clap | Roll
+  BP | Hats: Hats | Build
+  BP | Perc: Perc | Fill
+  BP | Stabs: Stabs | Build
+  BP | Vox Chop: Vox Chop | Build
+  BP | FX / Riser: Riser
+Bar 105: Drop 2 (16 bars)
+  BP | Kick: Kick | 2-Step
+  BP | Sub Bass: Sub Bass
+  BP | Bass: Bassline
+  BP | Clap: Clap
+  BP | Hats: Hats | Shuffle
+  BP | Perc: Perc | Rim
+  BP | Stabs: Stabs | Organ
+  BP | Vox Chop: Vox Chop | Hook
+  BP | FX / Riser: FX | Impact
+Bar 121: Outro (8 bars)
+  BP | Kick: Kick | Outro
+  BP | Sub Bass: -
+  BP | Bass: -
+  BP | Clap: Clap
+  BP | Hats: Hats | Shuffle
+  BP | Perc: Perc
+  BP | Stabs: -
+  BP | Vox Chop: -
+  BP | FX / Riser: FX | Sweep
+
+Placeholder notes in the .mid only mark clip positions and lengths. They are not music.
