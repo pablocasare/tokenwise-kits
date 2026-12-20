@@ -1,0 +1,6 @@
+{
+  "name": "tokenwise-blueprint-release",
+  "private": true,
+  "type": "module",
+  "scripts": { "test": "node --test test/test_checkout.js" }
+}
