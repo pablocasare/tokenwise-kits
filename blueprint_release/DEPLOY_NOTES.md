@@ -24,7 +24,7 @@ blueprint_release/
    - Upload `TokenWise_Blueprint.zip` (the frozen version once it exists; see RELEASE_CHECKLIST.md)
    - Description: reuse the page text; requirements "Ableton Live 11 & 12 with Max for Live"
    - Cover image: a frame from your Blueprint reel
-5. **Link the page:** copy the product link, `https://payhip.com/b/XXXX`. In `site/blueprint/index.html`, replace `PRODUCT_CODE` with `XXXX` (it appears twice on one line; find-and-replace-all is safe). Until then the button shows COMING SOON.
+5. **Link the page:** copy the product link, `https://payhip.com/b/XXXX`. In `site/blueprint/index.html`, product code **lP79R** is already set in the page (https://payhip.com/b/lP79R).
 6. **Publish the page:** put `site/blueprint/index.html` on the site at `/blueprint/` (adapt the nav/footer to match the live site). No settings, keys or Functions are needed on Cloudflare.
 7. **Test once:** in Payhip create a **100% off coupon**, buy Blueprint through the live page with it, check the email arrives and the zip downloads and opens, then delete the coupon.
 8. **Support email:** add a TokenWise contact to the page footer and `package/README.txt`.
