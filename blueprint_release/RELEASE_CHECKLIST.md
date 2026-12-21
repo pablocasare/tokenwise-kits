@@ -1,6 +1,6 @@
 # Blueprint $15 release: what must happen before selling
 
-Status on 2026-12-20: **not ready to sell.** The device has never been opened in Ableton Live. The checkout code is written and tested offline, but no PayPal account or credentials are connected, and nothing has been deployed.
+Status on 2026-12-21: **not ready to sell.** The device has never been opened in Ableton Live. The Payhip page is ready but has no product code yet, and nothing has been published.
 
 ## 1. Ableton device: must fix / verify (needs a Mac with Live + Max for Live)
 
@@ -15,4 +15,4 @@ Status on 2026-12-20: **not ready to sell.** The device has never been opened in
 
 ## 2. Checkout: still needed
 
-See `DEPLOY_NOTES.md`. In short: a PayPal Business account named TokenWise, REST API credentials (sandbox + live), a private Cloudflare R2 bucket with the zip, four settings in the Pages project, a sandbox test purchase, then publish.
+Checkout moved to **Payhip** (handles EU/UK VAT, hosts the file, emails the link). See `DEPLOY_NOTES.md`: Payhip account named TokenWise, connect a TokenWise PayPal Business account, upload the zip, put the product code in the page, one test purchase with a 100% coupon, then publish.

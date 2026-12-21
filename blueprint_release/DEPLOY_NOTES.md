@@ -1,68 +1,38 @@
-# Blueprint paid page: setup notes (prepared, NOT deployed)
+# Blueprint paid page: Payhip setup (prepared, NOT published)
 
-Nothing here has been deployed, no payment has been taken, and nobody has been emailed.
+Checkout and delivery run on **Payhip**: the buyer clicks BUY NOW on tokenwisemusic.com/blueprint/, pays in Payhip's checkout (PayPal or card), and Payhip shows and emails the download link. Payhip hosts the zip, so there is no download server, no R2 bucket and no Cloudflare Function to set up. (The earlier PayPal + Cloudflare Functions version is still in git history if ever needed.)
 
-## What's here
+Nothing has been published, charged or emailed.
+
+## Files
 
 ```
 blueprint_release/
-  package/README.txt            buyer README that goes in the zip
-  tools/make_package.sh         builds out/TokenWise_Blueprint.zip (gitignored; the paid file)
-  pages/                        drop-in for the tokenwisemusic.com Cloudflare Pages project
-    public/blueprint/index.html   the paid page (replaces the waitlist page at /blueprint/)
-    functions/api/blueprint/
-      config.js         GET  -> public checkout settings (PayPal client id), 503 until configured
-      create-order.js   POST -> creates a PayPal order for $15.00 USD (amount fixed on the server)
-      capture-order.js  POST -> captures it, checks COMPLETED + $15.00 USD + right product (+ payee),
-                                returns a signed download link valid 72 h
-      download.js       GET  -> checks the link's signature and expiry, streams the zip from private R2
-    lib/                PayPal client, token signing, product constants (price lives in lib/product.js)
-  test/test_checkout.js 14 offline tests (fake PayPal, fake R2)
-  wrangler.toml.example
+  site/blueprint/index.html   the $15 page: replaces the waitlist page at /blueprint/
+  package/README.txt          buyer README inside the zip
+  tools/make_package.sh       builds out/TokenWise_Blueprint.zip (gitignored): this is what you upload to Payhip
+  test/test_page.js           page checks (npm test)
 ```
 
-How a sale works: buyer clicks the PayPal button → our Function creates a $15 order (brand "TokenWise", no shipping, digital goods) → buyer pays in the PayPal popup → our Function captures the payment and verifies it with PayPal → only then does the page get a download link, signed with a secret and valid for 72 hours → the link streams the zip from a private R2 bucket. The zip is never in the public site folder, so there's no public URL to it.
+## Steps (Pablo)
 
-Merge into the site repo: copy `pages/public/blueprint/index.html` to the site's `blueprint/index.html` (replacing the waitlist page; adapt the nav/footer to the live site), and `pages/functions/` + `pages/lib/` to the **root** of the Pages project (next to the existing `functions/` if there is one; `lib/` must not be inside the build output folder). If the site already has the Undertow PayPal checkout preview, compare and keep one PayPal client.
+1. **Payhip account:** sign up at payhip.com (Free plan: no monthly fee, about 5% per sale plus the payment processor's fee; check current pricing). Name the store **TokenWise**.
+2. **Get paid:** Payhip > Settings > Payment gateways. Connect **PayPal** (and optionally Stripe for direct card / Apple Pay). Money goes straight into those accounts, and the **account's business name is what buyers see on receipts and statements**, so connect a PayPal **Business** account named TokenWise, not a personal one. With PayPal alone, buyers can still pay by card through PayPal's guest checkout in most countries.
+3. **Tax:** Payhip > Settings > Taxes. Turn on Payhip's EU and UK VAT handling. Check what Payhip covers for other countries you sell into.
+4. **Product:** Add product > Digital product.
+   - Name `TokenWise Blueprint`, price **$15.00 USD**
+   - Upload `TokenWise_Blueprint.zip` (the frozen version once it exists; see RELEASE_CHECKLIST.md)
+   - Description: reuse the page text; requirements "Ableton Live 11 & 12 with Max for Live"
+   - Cover image: a frame from your Blueprint reel
+5. **Link the page:** copy the product link, `https://payhip.com/b/XXXX`. In `site/blueprint/index.html`, replace `PRODUCT_CODE` with `XXXX` (it appears twice on one line; find-and-replace-all is safe). Until then the button shows COMING SOON.
+6. **Publish the page:** put `site/blueprint/index.html` on the site at `/blueprint/` (adapt the nav/footer to match the live site). No settings, keys or Functions are needed on Cloudflare.
+7. **Test once:** in Payhip create a **100% off coupon**, buy Blueprint through the live page with it, check the email arrives and the zip downloads and opens, then delete the coupon.
+8. **Support email:** add a TokenWise contact to the page footer and `package/README.txt`.
 
-## What Pablo still needs to provide
+Do not paste any account passwords or keys into chat.
 
-**PayPal**
-1. A **PayPal Business account** with business / display name **TokenWise** (that name, not a personal name, is what buyers see on the PayPal screen, receipts and card statements). The orders also send `brand_name: "TokenWise"` and soft descriptor `TOKENWISE`.
-2. In developer.paypal.com > Apps & Credentials, a REST app, giving:
-   - **Sandbox** Client ID + Secret (for the test purchase), plus a sandbox buyer account (created automatically there)
-   - **Live** Client ID + Secret (for real sales)
-3. Optional: your **PayPal Merchant ID** (Account Settings > Business information). If set as `PAYPAL_MERCHANT_ID`, a capture only counts if it was paid to you.
+## Verified here
 
-**Cloudflare** (Pages project for tokenwisemusic.com)
-1. R2 > create bucket `tokenwise-blueprint-private`. Leave **public access off** (no r2.dev URL, no custom domain).
-2. Upload the zip: `wrangler r2 object put tokenwise-blueprint-private/TokenWise_Blueprint.zip --file out/TokenWise_Blueprint.zip --remote` (or drag it in the dashboard).
-3. Pages project > Settings > Bindings: R2 bucket binding `BLUEPRINT_FILES` → `tokenwise-blueprint-private` (Preview and Production).
-4. Pages project > Settings > Variables and Secrets:
-   - `PAYPAL_ENV` = `sandbox` (Preview) / `live` (Production, only after the sandbox test)
-   - `PAYPAL_CLIENT_ID` = client id for that environment
-   - `PAYPAL_CLIENT_SECRET` = **secret** (type: Secret)
-   - `DOWNLOAD_SECRET` = **secret**, a long random string, e.g. from `openssl rand -hex 32`
-   - optional `PAYPAL_MERCHANT_ID`
-5. Also: a **support email** to add to the page and README.txt.
-
-Never put the secrets in the HTML, in git, or in chat.
-
-## Test before going live
-
-1. `cd blueprint_release && npm test` (14 tests).
-2. Deploy to a **Pages preview branch** with `PAYPAL_ENV=sandbox`, buy with the sandbox buyer account, confirm the download link works and the zip opens. Also try: cancelling the popup, opening `/api/blueprint/download` without a token (403), an expired link.
-3. Switch Production to live credentials, do one real $15 purchase yourself, refund it in PayPal.
-
-## Verified here (offline / local only)
-
-- 14/14 tests: fixed $15.00 USD order body, TokenWise brand, server ignores any amount the browser sends, capture accepted only when COMPLETED + $15.00 USD + right product (+ payee), pending payments get no link, already-captured orders are read back, declined cards ask to retry, forged / tampered / expired links get 403, missing R2 object gives 503, no paid file under `pages/`, page shows $15 / Ableton Live 11 & 12 / Max for Live / Sold by TokenWise and no FL Studio or personal name.
-- `wrangler pages functions build` compiles all four routes.
-- `wrangler pages dev` (local Cloudflare runtime, simulated R2): config works, a signed link returns the exact zip bytes with `attachment` + `no-store`, a tampered link gets 403, the zip isn't reachable at any public path, create-order fails cleanly (502) when PayPal can't be reached.
-- Not tested: a real PayPal sandbox payment (no credentials and PayPal isn't reachable from the build machine).
-
-## Known limits (simple by design)
-
-- Download links are stateless and work for 72 hours; a link can be shared within that window. For re-downloads after 72 h, look up the order in PayPal and send a new link (or add a small re-issue endpoint later).
-- No PayPal webhook: the payment is captured and verified server-side while the buyer is on the page. If the buyer closes the page after approving but before capture, the order is not captured, so they are not charged.
-- No emails are sent; PayPal's own receipt goes to the buyer.
+- `npm test`: 5/5 page checks ($15, Ableton Live 11 & 12, Max for Live, Sold by TokenWise, no FL Studio / personal name / PayPal keys, product code consistent, paid file not in the site folder).
+- Headless browser: with the placeholder, the button shows COMING SOON and has no link; with a code filled in, it shows BUY NOW · $15, links to `payhip.com/b/<code>` and loads Payhip's overlay script.
+- Not tested: Payhip's overlay itself (payhip.com isn't reachable from the build machine). If the overlay doesn't load, the button still opens Payhip's checkout page.
